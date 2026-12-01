@@ -3,7 +3,6 @@ if (empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
 $result = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['xml'])) {
     libxml_use_internal_errors(true);
-    // VULNERABLE: XXE — LIBXML_NOENT разворачивает внешние сущности, DTDLOAD грузит DTD
     $doc = simplexml_load_string($_POST['xml'], 'SimpleXMLElement', LIBXML_NOENT | LIBXML_DTDLOAD);
     $result = ($doc === false) ? 'Ошибка разбора XML' : $doc->asXML();
 }

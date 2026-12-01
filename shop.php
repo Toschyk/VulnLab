@@ -4,7 +4,6 @@ if (empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['buy'])) {
     $pid = (int)$_POST['product_id'];
     $qty = (int)$_POST['qty'];
-    // VULNERABLE: нет проверки qty > 0 и qty <= stock
     $p = $mysqli->query("SELECT * FROM products WHERE id=$pid")->fetch_assoc();
     $total = $p['price'] * $qty;
     $mysqli->query("UPDATE products SET stock = stock - $qty WHERE id=$pid");

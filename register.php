@@ -4,7 +4,6 @@ $message = ''; $isError = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = $_POST;
     unset($data['submit']);
-    // VULNERABLE: Mass Assignment — все поля из формы идут в INSERT, включая role
     $cols = []; $vals = [];
     foreach ($data as $k => $v) {
         $cols[] = '`' . $mysqli->real_escape_string($k) . '`';

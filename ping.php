@@ -15,7 +15,6 @@ $host = $_GET['host'] ?? '';
 <?php if ($host !== ''): ?>
 <div class="card">
   <h2 style="margin-top:0">Результат</h2>
-  <!-- VULNERABLE: command injection -->
   <pre class="output"><?php system("ping -n 2 " . $host); ?></pre>
 </div>
 <?php endif; ?>

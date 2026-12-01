@@ -29,18 +29,14 @@ PHP,
         'payload' => "admin' -- ",
         'links'   => ['https://owasp.org/Top10/A03_2021-Injection/'],
     ],
-    // 2, 3, 4... по аналогии
 ];
 
-// Загружаем прогресс из challenges.php
 $done = $_SESSION['challenges_done'] ?? [];
 
-// Фильтры
 $filterOwasp = $_GET['owasp'] ?? '';
 $filterDiff  = $_GET['diff'] ?? '';
 $search      = trim($_GET['q'] ?? '');
 
-// Экспорт в Markdown
 if (isset($_GET['export'])) {
     header('Content-Type: text/markdown; charset=utf-8');
     header('Content-Disposition: attachment; filename="vulnlab_solutions.md"');

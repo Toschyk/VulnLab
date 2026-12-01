@@ -2,7 +2,6 @@
 if (empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
 
 if (isset($_GET['go'])) {
-    // VULNERABLE: самоусиление — один запрос порождает 100 параллельных
     $mh = curl_multi_init();
     $handles = [];
     $base = 'http://' . $_SERVER['HTTP_HOST'] . dirname($_SERVER['PHP_SELF']) . '/heavy.php?mode=slow';

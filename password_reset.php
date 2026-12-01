@@ -4,7 +4,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
     $res = $mysqli->query("SELECT id FROM users WHERE username = '{$mysqli->real_escape_string($username)}'");
     if ($u = $res->fetch_assoc()) {
-        // VULNERABLE: предсказуемый токен (md5 от id+time)
         $token = md5($u['id'] . time());
         $mysqli->query("INSERT INTO password_resets (user_id, token, expires_at)
                         VALUES ({$u['id']}, '$token', NOW() + INTERVAL 1 DAY)");
@@ -25,7 +24,6 @@ include 'header.php';
 </div>
 <?php if (isset($_GET['token'])): ?>
     <?php
-    // VULNERABLE: токен не одноразовый, не проверяется на used, можно переиспользовать
     $t = $_GET['token'];
     $r = $mysqli->query("SELECT * FROM password_resets WHERE token = '{$mysqli->real_escape_string($t)}'");
     if ($row = $r->fetch_assoc()):

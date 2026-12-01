@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-# Slowloris — учебная демонстрация. Только для http://localhost:80
 import socket, time, sys
 
 HOST, PORT, N = '127.0.0.1', 80, 200

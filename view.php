@@ -12,6 +12,6 @@ include 'header.php';
   </ul>
 </div>
 <div class="card">
-  <?php include $page; /* VULNERABLE: LFI — include без whitelist */ ?>
+  <?php include $page; ?>
 </div>
 <?php include 'footer.php'; ?>

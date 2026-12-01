@@ -1,7 +1,6 @@
 <?php require 'config.php';
 include 'header.php';
 
-// Собираем «опасные» настройки через ini_get
 $checks = [
     ['display_errors',    '0',       'Ошибки не должны показываться пользователю (утечка путей и SQL)'],
     ['expose_php',        'Off',     'Заголовок X-Powered-By выдаёт версию PHP'],
@@ -16,7 +15,6 @@ $checks = [
     ['expose_php',              'Off', 'Скрыть версию PHP из заголовков'],
 ];
 
-// «Риски» по версии PHP
 $phpVersion = PHP_VERSION;
 $versionRisks = [];
 if (version_compare($phpVersion, '8.1.11', '<=') && version_compare($phpVersion, '8.1.0', '>=')) {
@@ -26,7 +24,6 @@ if (version_compare($phpVersion, '8.1.0', '<') && version_compare($phpVersion, '
     $versionRisks[] = 'PHP < 8.1.0: не поддерживается с ноября 2024';
 }
 
-// «Риски» по модулям
 $modules = get_loaded_extensions();
 $risky = [];
 if (in_array('curl', $modules)) $risky[] = 'curl — открыт наружу (SSRF в fetch.php)';

@@ -32,14 +32,12 @@ include 'header.php';
 
 <?php elseif ($mode === 'memory'): ?>
   <?php
-    // VULNERABLE: memory exhaustion с потолком 512 МБ на запрос.
-    // 4–5 одновременных запросов = ~2 ГБ RAM, Windows уйдёт в swap.
     set_time_limit(120);
     ini_set('memory_limit', '512M');
     $blob = [];
     $total = 0;
     for ($i = 0; $i < 400000; $i++) {
-        $blob[] = str_repeat('A', 1024);  // 1 КБ × 400000 ≈ 400 МБ
+        $blob[] = str_repeat('A', 1024);
         $total += 1024;
     }
   ?>
@@ -47,10 +45,9 @@ include 'header.php';
 
 <?php elseif ($mode === 'redos'): ?>
   <?php
-    // VULNERABLE: ReDoS — катастрофический бэктрекинг в regex.
     set_time_limit(120);
     $start = microtime(true);
-    $payload = str_repeat('a', 30) . '!';   // '!' гарантирует провал → полный перебор
+    $payload = str_repeat('a', 30) . '!';  
     preg_match('/^(a+)+$/', $payload);
     $elapsed = round(microtime(true) - $start, 3);
   ?>
@@ -61,7 +58,6 @@ include 'header.php';
 
 <?php elseif ($mode === 'slow'): ?>
   <?php
-    // VULNERABLE: держим соединение открытым 60 сек (Slowloris-подобное поведение).
     set_time_limit(90);
     sleep(60);
   ?>
@@ -69,7 +65,6 @@ include 'header.php';
 
 <?php elseif ($mode === 'db_sleep'): ?>
   <?php
-    // VULNERABLE: долгий запрос к БД. 20 таких = MySQL исчерпал соединения.
     set_time_limit(90);
     $mysqli->query("SELECT SLEEP(60)");
   ?>

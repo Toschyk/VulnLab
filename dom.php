@@ -11,7 +11,6 @@ include 'header.php';
 </div>
 
 <script>
-  // VULNERABLE: DOM-based XSS — location.hash → innerHTML, без sanitize
   document.getElementById('output').innerHTML = decodeURIComponent(location.hash.slice(1));
 </script>
 <?php include 'footer.php'; ?>

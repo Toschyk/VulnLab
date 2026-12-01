@@ -3,7 +3,6 @@ if (empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
 $url = $_GET['url'] ?? '';
 $content = null; $error = '';
 if ($url !== '') {
-    // VULNERABLE: SSRF — нет проверки схемы (file://, http://) и адреса
     $content = @file_get_contents($url);
     if ($content === false) { $error = 'Не удалось загрузить'; }
 }

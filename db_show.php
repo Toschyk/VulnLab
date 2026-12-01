@@ -19,7 +19,6 @@ include 'header.php';
 <?php if (isset($_GET['n'])): ?>
   <?php
     $n = max(1, min(200, (int)$_GET['n']));
-    // VULNERABLE: ни пула, ни ограничителя, ни keepalive — просто новые соединения
     ini_set('max_execution_time', 90);
     $conns = [];
     $ok = 0; $fail = 0;
@@ -29,7 +28,7 @@ include 'header.php';
         $conns[] = $c;
         $ok++;
     }
-    sleep(60); // держим соединения
+    sleep(60);
   ?>
   <div class="alert <?= $fail > 0 ? 'alert-danger' : 'alert-success' ?>">
     Открыто: <b><?= $ok ?></b>, отказано: <b><?= $fail ?></b>.

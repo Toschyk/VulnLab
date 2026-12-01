@@ -15,7 +15,6 @@ $q = $_GET['q'] ?? '';
 <?php if ($q !== ''): ?>
 <div class="card">
   <p class="muted" style="margin-top:0">Результаты для запроса:</p>
-  <!-- VULNERABLE: Reflected XSS — вывод без экранирования -->
   <p style="font-size:1.1rem;margin-bottom:0"><?= $q ?></p>
 </div>
 <?php endif; ?>

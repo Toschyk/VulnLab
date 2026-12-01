@@ -1,5 +1,4 @@
 <?php
-// setup.php — выполнить ОДИН РАЗ, потом удалить!
 $mysqli = new mysqli('localhost', 'root', '');
 
 $sql = file_get_contents(__DIR__ . '/install.sql');

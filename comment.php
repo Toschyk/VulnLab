@@ -4,7 +4,6 @@ if (empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $content = $_POST['content'] ?? '';
     $uid = (int)$_SESSION['user_id'];
-    // VULNERABLE: SQLi в INSERT
     $mysqli->query("INSERT INTO comments (user_id, content) VALUES ($uid, '$content')");
 }
 
@@ -29,7 +28,6 @@ while ($row = $res->fetch_assoc()):
 ?>
   <div class="comment">
     <div class="comment-meta"><b><?= $row['username'] ?? 'unknown' ?></b> · <?= $row['created_at'] ?></div>
-    <!-- VULNERABLE: Stored XSS -->
     <?= $row['content'] ?>
   </div>
 <?php endwhile; ?>

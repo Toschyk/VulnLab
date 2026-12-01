@@ -1,6 +1,5 @@
 <?php require 'config.php';
 if (empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
-// VULNERABLE: CSRF — смена email без токена
 $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'])) {
     $newEmail = $mysqli->real_escape_string($_POST['email']);
@@ -9,7 +8,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'])) {
     $msg = 'Email обновлён';
 }
 $id = (int)($_GET['id'] ?? 0);
-// VULNERABLE: IDOR
 $res = $mysqli->query("SELECT * FROM users WHERE id = $id");
 $user = $res ? $res->fetch_assoc() : null;
 include 'header.php';

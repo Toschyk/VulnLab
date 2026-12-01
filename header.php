@@ -1,24 +1,23 @@
 <?php
-// Класс темы/языка, который хранится в cookie
 class Prefs {
     public $theme = 'dark';
     public $lang  = 'ru';
     public $welcomeText = '';
     public $sourceFile = '';
     public function __wakeup() {
-        // VULNERABLE: Insecure Deserialization — читает любой файл по пути из cookie
         if ($this->sourceFile !== '') {
             $this->welcomeText = (string)@file_get_contents($this->sourceFile);
         }
     }
 }
+
 $prefs = new Prefs();
 if (isset($_COOKIE['prefs'])) {
-    // VULNERABLE: unserialize на cookie без allowed_classes
     $obj = @unserialize(base64_decode($_COOKIE['prefs']));
     if ($obj instanceof Prefs) { $prefs = $obj; }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>VulnLab</title>
@@ -27,7 +26,6 @@ if (isset($_COOKIE['prefs'])) {
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="mask-icon" href="favicon.svg" color="#06b6d4">
 <meta name="theme-color" content="#0f172a">
-<!-- VULNERABLE: jQuery 1.12.4 — известные CVE-2019-11358, CVE-2020-11022/11023 -->
 <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
 </head><body>
 <nav class="nav">

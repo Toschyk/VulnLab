@@ -5,7 +5,6 @@ if (!is_dir('uploads')) { mkdir('uploads', 0777, true); }
 
 $message = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
-    // VULNERABLE: нет проверки расширения/типа
     $name = basename($_FILES['file']['name']);
     $dest = 'uploads/' . $name;
     if (move_uploaded_file($_FILES['file']['tmp_name'], $dest)) {

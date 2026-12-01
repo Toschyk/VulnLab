@@ -14,7 +14,6 @@ http://localhost/reset.php → пароль RESET_VULNLAB
 | # | Файл | Уязвимость | Payload | Защита |
 |---|------|-----------|---------|--------|
 | 1 | auth.php | SQLi login | `admin' -- ` | prepare |
-| ... | ... | ... | ... | ... |
 
 ## Предупреждения
 - Только localhost
