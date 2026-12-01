@@ -1,0 +1,10 @@
+admin:admin123
+alice:alice123
+bob:bob123
+carol:qwerty123
+dave:password
+eve:letmein
+frank:12345678
+grace:admin
+heidi:qwerty
+ivan:1q2w3e4r

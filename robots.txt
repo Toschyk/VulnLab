@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin.php
+Disallow: /solutions.php
+Disallow: /backup.sql
