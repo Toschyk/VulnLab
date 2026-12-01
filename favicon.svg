@@ -1,1 +1,15 @@
-<!-- <link rel="icon"> -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="vl-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M32 7 L53 19 L53 45 L32 57 L11 45 L11 19 Z"
+        fill="none" stroke="url(#vl-grad)" stroke-width="3"
+        stroke-linejoin="round"/>
+  <path d="M21 23 L32 44 L43 23"
+        fill="none" stroke="url(#vl-grad)" stroke-width="4.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

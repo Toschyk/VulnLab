@@ -24,6 +24,9 @@ if (isset($_COOKIE['prefs'])) {
 <title>VulnLab</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="mask-icon" href="favicon.svg" color="#06b6d4">
+<meta name="theme-color" content="#0f172a">
 <!-- VULNERABLE: jQuery 1.12.4 — известные CVE-2019-11358, CVE-2020-11022/11023 -->
 <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
 </head><body>
