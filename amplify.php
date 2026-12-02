@@ -29,7 +29,7 @@ include 'header.php';
 
 <div class="alert alert-danger">
   🔴 Запускать только когда Apache готов к деградации. После запуска
-  <code>http://localhost/</code> может не открываться 60+ секунд.
+  <code>http://localhostж:88/</code> может не открываться 60+ секунд.
 </div>
 
 <div class="card">
