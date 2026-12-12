@@ -1,4 +1,5 @@
-<?php require 'config.php';
+<?php 
+require 'config.php';
 if (empty($_SESSION['user_id'])) { header('Location: index.php'); exit; }
 include 'header.php';
 $q = $_GET['q'] ?? '';
